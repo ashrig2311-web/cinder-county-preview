@@ -1,0 +1,118 @@
+/* Fit finder: entry button on product pages and the "Find my size" drawer. */
+
+.ff-entry { margin: 1.5rem 0 0.875rem; }
+
+.ff-entry__button {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-align: left;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.ff-entry__button:hover { border-color: var(--color-text); }
+.ff-entry__text { display: grid; flex: 1; gap: 0.125rem; }
+.ff-entry__text strong { font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.ff-entry__text span { color: var(--color-muted); font-size: 0.8125rem; }
+
+.ff-entry__size {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding-inline: 0.5rem;
+  background-color: var(--color-text);
+  color: var(--color-background);
+  font-family: var(--font-heading-family);
+  font-size: 1.25rem;
+  font-weight: var(--font-heading-weight);
+}
+
+.fit-finder { width: min(32rem, 100vw); }
+.fit-finder .drawer__title { outline: none; }
+
+.ff-progress { height: 3px; background-color: var(--color-border); }
+.ff-progress span { display: block; height: 100%; width: 8%; background-color: var(--color-accent); transition: width 0.4s var(--ease-out); }
+
+.ff-body { display: grid; align-content: start; gap: 1.5rem; }
+.ff-lede { font-size: 1rem; line-height: 1.5; }
+.ff-field { display: grid; gap: 0.625rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.ff-label { padding: 0; font-size: 0.75rem; font-weight: var(--font-body-weight-medium); letter-spacing: 0.12em; text-transform: uppercase; }
+.ff-hint { margin: 0; color: var(--color-muted); font-size: 0.8125rem; line-height: 1.5; }
+.ff-hint .link-button { font-size: inherit; }
+
+.ff-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.ff-input { position: relative; }
+.ff-input .field__input { width: 100%; padding-right: 3rem; font-size: 1.0625rem; }
+.ff-input > span {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ff-units { display: inline-flex; width: fit-content; border: 1px solid var(--color-border-strong); }
+.ff-units button { min-height: 2.5rem; padding: 0.375rem 0.875rem; font-size: 0.8125rem; }
+.ff-units button[aria-pressed='true'] { background-color: var(--color-text); color: var(--color-background); }
+
+.ff-methods, .ff-grid { display: grid; gap: 0.5rem; }
+.ff-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ff-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ff-sizes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.ff-choice { position: relative; display: block; cursor: pointer; }
+.ff-choice input { position: absolute; opacity: 0; pointer-events: none; }
+
+.ff-choice__card {
+  display: grid;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-border-strong);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.ff-grid .ff-choice__card { justify-items: center; padding: 0.75rem 0.5rem; text-align: center; }
+.ff-sizes .ff-choice__card { min-width: 3.25rem; place-items: center; padding: 0.75rem; }
+.ff-choice:hover .ff-choice__card { border-color: var(--color-text); }
+.ff-choice input:checked + .ff-choice__card { border-color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); background-color: var(--color-surface); }
+.ff-choice input:focus-visible + .ff-choice__card { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.ff-choice__label { font-size: 0.9375rem; font-weight: var(--font-body-weight-medium); }
+.ff-choice__sub { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.4; }
+.ff-shape { width: 3.25rem; height: auto; color: var(--color-text); }
+
+.ff-how { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: center; padding: 1rem; background-color: var(--color-surface); font-size: 0.875rem; line-height: 1.5; }
+.ff-how svg { width: 100%; color: var(--color-text); }
+
+.ff-result { display: grid; justify-items: center; gap: 0.75rem; text-align: center; }
+.ff-result__size { margin: 0; font-family: var(--font-heading-family); font-size: clamp(4.5rem, 16vw, 6.5rem); font-weight: var(--font-heading-weight); line-height: 0.9; }
+.ff-result__confidence { margin: 0; padding: 0.3rem 0.6rem; background-color: var(--color-text); color: var(--color-background); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.ff-result__verdict { max-width: 26rem; margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.55; }
+
+.ff-scale { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; margin-top: 0.75rem; border: 1px solid var(--color-border-strong); }
+.ff-scale span { padding: 0.5rem 0; color: var(--color-muted); font-size: 0.8125rem; }
+.ff-scale span + span { border-left: 1px solid var(--color-border); }
+.ff-scale span.is-pick { background-color: var(--color-surface); color: var(--color-text); font-weight: var(--font-body-weight-bold); }
+.ff-scale i { position: absolute; top: -0.45rem; width: 0; height: 0; border: 0.4rem solid transparent; border-top-color: var(--color-accent); transform: translateX(-50%); }
+
+.ff-facts { display: grid; width: 100%; margin: 0.5rem 0 0; border-top: 1px solid var(--color-border); text-align: left; }
+.ff-facts div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.625rem 0; border-bottom: 1px solid var(--color-border); font-size: 0.875rem; }
+.ff-facts dt { color: var(--color-muted); }
+.ff-facts dd { margin: 0; text-align: right; }
+
+.ff-footer { display: grid; gap: 0.625rem; }
+.ff-footer__nav { display: flex; gap: 0.625rem; }
+.ff-footer__nav .button { flex: 1; }
+.ff-footer__links { display: flex; justify-content: space-between; padding-top: 0.25rem; font-size: 0.8125rem; }
+
+@media (max-width: 420px) {
+  .ff-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

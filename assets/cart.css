@@ -1,0 +1,20 @@
+/* Cart page layout. Line items and totals are styled in base.css because the drawer shares them. */
+
+.main-cart { display: block; }
+.cart__layout { display: grid; gap: 2.5rem; }
+.cart-items--page .cart-item { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.25rem; }
+.cart-empty--page { padding-block: 1rem 3rem; }
+.cart-empty--page .product-grid--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cart__recommended { display: grid; gap: 1.75rem; margin-top: clamp(3rem, 8vw, 7rem); padding-top: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--color-border); }
+.cart-totals__dynamic { margin-top: 0.25rem; }
+
+@media (min-width: 750px) {
+  .cart-items--page .cart-item { grid-template-columns: 8.75rem minmax(0, 1fr); gap: 1.75rem; padding-block: 1.75rem; }
+  .cart-items--page .cart-item__title { font-size: 1.0625rem; }
+  .cart-empty--page .product-grid--compact { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 990px) {
+  .cart__layout { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2.5rem, 6vw, 7rem); align-items: start; }
+  .cart__summary { position: sticky; top: calc(var(--header-height) + 1.5rem); padding: 1.75rem; background-color: var(--color-surface); }
+}
