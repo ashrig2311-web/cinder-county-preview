@@ -3610,3 +3610,12 @@ dialog.is-open::backdrop {
   .drawer__footer .cc-receipt__foot { display: none; }
   .drawer__footer .cc-road { margin-bottom: 1rem; }
 }
+
+/* Five-piece edit: one row of five on desktop; on phones the fifth card
+   closes the 2×2 grid at full width instead of sitting alone. */
+@media (min-width: 990px) {
+  .product-grid--cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3rem 1.25rem; }
+}
+@media (max-width: 749px) {
+  .product-grid--cols-5.product-grid--mobile-grid > .product-grid__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
