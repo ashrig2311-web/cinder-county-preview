@@ -2,10 +2,7 @@
 
    Product pages: a CC branding iron burns onto the main photo, the photo
    "develops" like an old film print (warm sepia and soft to full colour), and
-   a drop tag types itself out. Each chapter adds its own touch:
-     Open Range      dust drifts across and settles
-     After Dark      the product name flickers on like a neon motel sign
-     County Service  a red INSPECTED ticket stamps onto the corner
+   a drop tag types itself out, and dust drifts across and settles.
    Collection grids: cards develop one after another as they scroll into view.
 
    The main effect is done in about a second and never blocks clicks. It plays
@@ -26,7 +23,6 @@
 
   // Numbers printed on the garments where they exist; otherwise the catalog position.
   const PRINTED = { 'county-line-service-tee': 'CC-001', 'county-supply-department-crewneck': 'CC-026' };
-  const CHAPTER = { 'county-line': 'Open Range', 'after-dark': 'After Dark', 'county-service': 'County Service' };
 
   const IRON = `<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
     <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="6"/>
@@ -44,27 +40,26 @@
     const image = slide?.querySelector('.gallery__image');
     if (!entry || !slide || !image) return root.classList.add('ccr-done');
     const { p, i } = entry;
-    const chapter = CHAPTER[p.drop] || 'Drop 001';
     const code = PRINTED[p.handle] || `CC-${String(i + 1).padStart(3, '0')}`;
 
     slide.classList.add('ccr-host'); // the photo itself develops in CSS from first paint
     const fx = document.createElement('div');
-    fx.className = `ccr ccr--${p.drop || 'default'}`;
+    fx.className = 'ccr ccr--county-line';
     fx.setAttribute('aria-hidden', 'true');
     fx.innerHTML = `<span class="ccr__grain"></span><span class="ccr__iron">${IRON}</span><span class="ccr__tag"></span>`;
     slide.appendChild(fx);
 
     // Drop tag, typed out like a label maker.
     const tag = fx.querySelector('.ccr__tag');
-    const text = `DROP 001 · ${chapter.toUpperCase()} · NO. ${code}`;
+    const text = `DROP 001 · A RANCHER’S DREAM · NO. ${code}`;
     let n = 0;
     window.setTimeout(function type() {
       tag.textContent = text.slice(0, ++n);
       if (n < text.length) window.setTimeout(type, 26);
     }, 420);
 
-    // Chapter twist.
-    if (p.drop === 'county-line') {
+    // Dust drifts across and settles.
+    {
       const dust = document.createElement('span');
       dust.className = 'ccr__dust';
       for (let k = 0; k < 28; k++) {
@@ -78,19 +73,13 @@
         dust.appendChild(mote);
       }
       fx.appendChild(dust);
-    } else if (p.drop === 'after-dark') {
-      info.querySelector('.product__title')?.classList.add('ccr-neon');
-    } else if (p.drop === 'county-service') {
-      fx.insertAdjacentHTML('beforeend', '<span class="ccr__stamp">Inspected<small>County Service Dept.</small></span>');
-      window.setTimeout(() => slide.classList.add('ccr-thud'), 560);
     }
 
     // Tidy up once everything has played; nothing is left on the photo.
     window.setTimeout(() => {
       fx.remove();
       root.classList.add('ccr-done'); // colour changes after this swap photos without replaying
-      slide.classList.remove('ccr-host', 'ccr-thud');
-      info.querySelector('.ccr-neon')?.classList.remove('ccr-neon');
+      slide.classList.remove('ccr-host');
     }, 3600);
   };
 
