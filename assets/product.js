@@ -177,6 +177,7 @@
     }
 
     async load(ids) {
+      if (!this.dataset.url) return; // no product lookup on this site yet: stay hidden
       try {
         const url = new URL(this.dataset.url, window.location.origin);
         url.searchParams.set('q', ids.map((id) => `id:${id}`).join(' OR '));
